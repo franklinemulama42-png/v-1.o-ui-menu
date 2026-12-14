@@ -85,22 +85,133 @@
     margin-top: 20px;
 }
 
-.total-box {
-    background: #ffffff10;
-    border: 1px solid #ffffff20;
-    padding: 17px;
-    margin-top: 20px;
-    border-radius: 12px;
+// ========================================
+// NEXORA ADVANCED 3D GLASS EFFECTS
+// ========================================
+
+.glass-menu {
+    position: relative;
+    isolation: isolate;
+    transform-style: preserve-3d;
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        width 0.4s ease;
+    animation: menuFloat 5s ease-in-out infinite;
 }
 
-.total-box h2 {
-    color: #42d5ff;
-    margin-top: 8px;
+// ANIMATED GLOWING BORDER
+
+.glass-menu::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 27px;
+    background: linear-gradient(
+        135deg,
+        #8c5cff,
+        transparent 35%,
+        #3e8bff,
+        transparent 75%,
+        #a65cff
+    );
+    filter: blur(12px);
+    opacity: 0.45;
+    z-index: -1;
+    pointer-events: none;
+    animation: borderGlow 4s ease-in-out infinite;
 }
 
-.booking-message {
-    margin-top: 15px;
-    color: #63e9b5;
-    font-size: 13px;
-    line-height: 1.6;
+// GLASS REFLECTION
+
+.glass-menu::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: 24px;
+    background: linear-gradient(
+        125deg,
+        rgba(255,255,255,0.13),
+        transparent 35%,
+        transparent 75%,
+        rgba(255,255,255,0.04)
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+// KEEP CONTENT ABOVE REFLECTION
+
+.menu-header,
+.menu-items,
+.menu-footer {
+    position: relative;
+    z-index: 1;
+}
+
+// FLOATING ANIMATION
+
+@keyframes menuFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+// BORDER LIGHT ANIMATION
+
+@keyframes borderGlow {
+    0%, 100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+// ADVANCED ITEM HOVER
+
+.menu-item {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s ease;
+}
+
+.menu-item:hover {
+    transform: translateX(7px) translateZ(12px);
+    box-shadow:
+        0 0 15px rgba(125,85,255,0.25),
+        inset 0 0 15px rgba(255,255,255,0.05);
+}
+
+// ACTIVE ITEM GLOW
+
+.menu-item.active {
+    border: 1px solid rgba(160,120,255,0.2);
+    box-shadow:
+        0 0 20px rgba(125,85,255,0.18),
+        inset 0 0 12px rgba(125,85,255,0.12);
+}
+
+// COLLAPSED MENU
+
+.glass-menu.collapsed {
+    animation: none;
+}
+
+// ACCESSIBILITY
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-menu,
+    .glass-menu::after {
+        animation: none;
+    }
+
+    .menu-item {
+        transition: none;
+    }
 }
